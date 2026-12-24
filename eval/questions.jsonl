@@ -1,0 +1,72 @@
+{"q": "From what hour can we get into our room?", "lang": "en", "gold": "checkin"}
+{"q": "On peut s'installer dans la chambre à partir de quelle heure ?", "lang": "fr", "gold": "checkin"}
+{"q": "من شحال نقدرو نطلعو للبيت؟", "lang": "ar", "gold": "checkin"}
+{"q": "mnin n9dro ndekhlo l bit, ch7al sa3a?", "lang": "dz", "gold": "checkin"}
+{"q": "By what time must we leave on the last day?", "lang": "en", "gold": "checkout"}
+{"q": "Le dernier jour, on doit partir avant quelle heure ?", "lang": "fr", "gold": "checkout"}
+{"q": "نهار السفر فوقاش خاصنا نخويو البيت؟", "lang": "ar", "gold": "checkout"}
+{"q": "nhar safar fo9ach khasna nkhwiw lbit?", "lang": "dz", "gold": "checkout"}
+{"q": "What do you charge per night for two people?", "lang": "en", "gold": "price"}
+{"q": "C'est combien par nuit pour deux personnes ?", "lang": "fr", "gold": "price"}
+{"q": "شحال كتخلصو فالليلة لجوج ديال الناس؟", "lang": "ar", "gold": "price"}
+{"q": "ch7al katkhlsou f lila l jouj dyal nas?", "lang": "dz", "gold": "price"}
+{"q": "Do you serve breakfast in the morning?", "lang": "en", "gold": "breakfast"}
+{"q": "Vous servez un petit-déjeuner le matin ?", "lang": "fr", "gold": "breakfast"}
+{"q": "واش كتقدمو الفطور فالصباح؟", "lang": "ar", "gold": "breakfast"}
+{"q": "wach kat9dmo ftour f sbah?", "lang": "dz", "gold": "breakfast"}
+{"q": "Is there internet in the rooms?", "lang": "en", "gold": "wifi"}
+{"q": "Il y a internet dans les chambres ?", "lang": "fr", "gold": "wifi"}
+{"q": "واش كاين الانترنيت فالبيوت؟", "lang": "ar", "gold": "wifi"}
+{"q": "wach kayn internet f lbyout?", "lang": "dz", "gold": "wifi"}
+{"q": "I'm coming by car, where do I leave it?", "lang": "en", "gold": "parking"}
+{"q": "Je viens en voiture, où est-ce que je la laisse ?", "lang": "fr", "gold": "parking"}
+{"q": "جاي بالطوموبيل، فين نخليها؟", "lang": "ar", "gold": "parking"}
+{"q": "jay b tomobil, fin nkhliha?", "lang": "dz", "gold": "parking"}
+{"q": "How do I get from Dakhla airport to you?", "lang": "en", "gold": "airport"}
+{"q": "Comment venir de l'aéroport de Dakhla jusqu'à chez vous ?", "lang": "fr", "gold": "airport"}
+{"q": "كيفاش نجي من المطار ديال الداخلة لعندكم؟", "lang": "ar", "gold": "airport"}
+{"q": "kifach nji mn matar dyal dakhla l 3ndkom?", "lang": "dz", "gold": "airport"}
+{"q": "I want to learn kitesurfing, can you arrange it?", "lang": "en", "gold": "kitesurf"}
+{"q": "Je veux apprendre le kite, vous pouvez organiser ça ?", "lang": "fr", "gold": "kitesurf"}
+{"q": "بغيت نتعلم الكايت، واش تقدرو تنظمو ليا؟", "lang": "ar", "gold": "kitesurf"}
+{"q": "bghit nt3allem kite, wach t9dro tnaddmo liya?", "lang": "dz", "gold": "kitesurf"}
+{"q": "How far are you from the city centre?", "lang": "en", "gold": "location"}
+{"q": "Vous êtes loin du centre-ville ?", "lang": "fr", "gold": "location"}
+{"q": "واش بعيدين على وسط المدينة؟", "lang": "ar", "gold": "location"}
+{"q": "wach b3adin 3la west lmdina?", "lang": "dz", "gold": "location"}
+{"q": "We travel with our cat, is that allowed?", "lang": "en", "gold": "pets"}
+{"q": "Nous voyageons avec notre chat, c'est accepté ?", "lang": "fr", "gold": "pets"}
+{"q": "كنسافرو مع المش ديالنا، واش مسموح؟", "lang": "ar", "gold": "pets"}
+{"q": "kansafro m3a lmech dyalna, wach masmou7?", "lang": "dz", "gold": "pets"}
+{"q": "Can I pay with Visa?", "lang": "en", "gold": "payment"}
+{"q": "Je peux régler par Visa ?", "lang": "fr", "gold": "payment"}
+{"q": "واش نقدر نخلص بالفيزا؟", "lang": "ar", "gold": "payment"}
+{"q": "wach n9der nkhless b visa?", "lang": "dz", "gold": "payment"}
+{"q": "If my plans change, can I get a refund?", "lang": "en", "gold": "cancellation"}
+{"q": "Si mes plans changent, est-ce que je peux annuler sans frais ?", "lang": "fr", "gold": "cancellation"}
+{"q": "إلا تبدلات البلانات ديالي، واش نقدر نلغي بلا فلوس؟", "lang": "ar", "gold": "cancellation"}
+{"q": "ila tbdlo plans dyali, wach n9der nlghi bla flous?", "lang": "dz", "gold": "cancellation"}
+{"q": "We are two adults and two kids, do you have a room for us?", "lang": "en", "gold": "family"}
+{"q": "Nous sommes deux adultes et deux enfants, avez-vous une chambre pour nous ?", "lang": "fr", "gold": "family"}
+{"q": "حنا جوج كبار وجوج دراري، واش عندكم بيت لينا؟", "lang": "ar", "gold": "family"}
+{"q": "7na jouj kbar w jouj drari, wach 3ndkom bit lina?", "lang": "dz", "gold": "family"}
+{"q": "Our flight lands at midnight, can we still check in?", "lang": "en", "gold": "late_arrival"}
+{"q": "Notre vol atterrit à minuit, pourra-t-on quand même entrer ?", "lang": "fr", "gold": "late_arrival"}
+{"q": "الطيارة ديالنا كتوصل فالنص ديال الليل، واش نقدرو ندخلو؟", "lang": "ar", "gold": "late_arrival"}
+{"q": "tayyara dyalna katwsel f nos lil, wach n9dro ndekhlo?", "lang": "dz", "gold": "late_arrival"}
+{"q": "Do you clean guests' clothes?", "lang": "en", "gold": "laundry"}
+{"q": "Est-ce que vous lavez les vêtements des clients ?", "lang": "fr", "gold": "laundry"}
+{"q": "واش كتصبنو الحوايج ديال الضيوف؟", "lang": "ar", "gold": "laundry"}
+{"q": "wach katsbnou l7wayj dyal dyouf?", "lang": "dz", "gold": "laundry"}
+{"q": "Do you sell surfboards?", "lang": "en", "gold": null}
+{"q": "Can you recommend a dentist in Dakhla?", "lang": "en", "gold": null}
+{"q": "Is there a gym in the house?", "lang": "en", "gold": null}
+{"q": "Vendez-vous des planches de surf ?", "lang": "fr", "gold": null}
+{"q": "Pouvez-vous me conseiller un dentiste ?", "lang": "fr", "gold": null}
+{"q": "Y a-t-il une salle de sport ?", "lang": "fr", "gold": null}
+{"q": "واش كتبيعو اللوحات ديال السيرف؟", "lang": "ar", "gold": null}
+{"q": "واش تعرفو شي طبيب ديال السنان؟", "lang": "ar", "gold": null}
+{"q": "واش كاينة قاعة ديال الرياضة؟", "lang": "ar", "gold": null}
+{"q": "wach katbi3o planche dyal surf?", "lang": "dz", "gold": null}
+{"q": "wach t3rfo chi tbib dyal snan?", "lang": "dz", "gold": null}
+{"q": "wach kayna salle de sport?", "lang": "dz", "gold": null}

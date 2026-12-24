@@ -1,0 +1,237 @@
+{
+  "business": "Dar Demo Dakhla",
+  "note": "Fictional guest house used only to demonstrate and test the assistant. Every detail below is invented.",
+  "handoff": {
+    "en": "I don't have that information. I've passed your question to the team, and someone will reply here shortly.",
+    "fr": "Je n'ai pas cette information. J'ai transmis votre question à l'équipe, quelqu'un vous répondra ici très vite.",
+    "ar": "ما عنديش هاد المعلومة. صيفطت السؤال ديالك للفريق، وغادي يجاوبك شي واحد هنا قريب.",
+    "dz": "ma3ndich had lma3loma. sifte so2al dyalek l lfari9, w ghadi yjawbek chi wa7ed hna 9rib."
+  },
+  "entries": [
+    {
+      "id": "checkin",
+      "questions": {
+        "en": ["What time is check-in?", "When can I arrive at the room?"],
+        "fr": ["À quelle heure est l'arrivée ?", "Quand puis-je accéder à la chambre ?"],
+        "ar": ["فوقاش نقدر ندخل للبيت؟", "شحال الساعة ديال الدخول؟"],
+        "dz": ["fo9ach n9der ndkhol l bit?", "ch7al sa3a dyal dokhol?"]
+      },
+      "answer": {
+        "en": "Check-in starts at 2 PM. If your room is ready earlier, we'll message you.",
+        "fr": "L'arrivée se fait à partir de 14 h. Si votre chambre est prête plus tôt, nous vous prévenons.",
+        "ar": "الدخول من الساعة 2 ديال العشية. إلا وجدات البيت قبل، غادي نعلموك.",
+        "dz": "dokhol mn sa3a 2 dyal l3chiya. ila wjdat lbit 9bel, ghadi n3lmouk."
+      }
+    },
+    {
+      "id": "checkout",
+      "questions": {
+        "en": ["What time is check-out?", "When do I have to leave the room?"],
+        "fr": ["À quelle heure faut-il libérer la chambre ?", "Quelle est l'heure de départ ?"],
+        "ar": ["فوقاش خاصني نخرج من البيت؟", "شحال الساعة ديال الخروج؟"],
+        "dz": ["fo9ach khasni nkhrej mn lbit?", "ch7al sa3a dyal lkhrouj?"]
+      },
+      "answer": {
+        "en": "Check-out is by 11 AM. You can leave your bags at reception until the evening.",
+        "fr": "Le départ se fait avant 11 h. Vous pouvez laisser vos bagages à la réception jusqu'au soir.",
+        "ar": "الخروج قبل الساعة 11 ديال الصباح. تقدر تخلي الباليزات فالاستقبال حتى للعشية.",
+        "dz": "lkhrouj 9bel sa3a 11 dyal sbah. t9der tkhelli l valizat f l'accueil 7ta l l3chiya."
+      }
+    },
+    {
+      "id": "price",
+      "questions": {
+        "en": ["How much is a night?", "What is the room price?"],
+        "fr": ["Combien coûte une nuit ?", "Quel est le prix de la chambre ?"],
+        "ar": ["بشحال الليلة؟", "شحال الثمن ديال البيت؟"],
+        "dz": ["bch7al lila?", "ch7al taman dyal lbit?"]
+      },
+      "answer": {
+        "en": "A double room is 600 MAD per night, breakfast included. A family room is 900 MAD.",
+        "fr": "La chambre double coûte 600 MAD la nuit, petit-déjeuner inclus. La chambre familiale coûte 900 MAD.",
+        "ar": "البيت ديال جوج ب 600 درهم لليلة مع الفطور. البيت ديال العائلة ب 900 درهم.",
+        "dz": "lbit dyal jouj b 600 dh l lila m3a ftour. lbit dyal l3a2ila b 900 dh."
+      }
+    },
+    {
+      "id": "breakfast",
+      "questions": {
+        "en": ["Is breakfast included?", "What time is breakfast served?"],
+        "fr": ["Le petit-déjeuner est-il inclus ?", "À quelle heure est servi le petit-déjeuner ?"],
+        "ar": ["واش الفطور داخل؟", "فوقاش كاين الفطور؟"],
+        "dz": ["wach ftour dakhel?", "fo9ach kayn ftour?"]
+      },
+      "answer": {
+        "en": "Yes, breakfast is included and served on the terrace from 7:30 to 10:30 AM.",
+        "fr": "Oui, le petit-déjeuner est inclus et servi sur la terrasse de 7 h 30 à 10 h 30.",
+        "ar": "إيه، الفطور داخل فالثمن، وكيتقدم فالسطح من 7 ونص حتى 10 ونص ديال الصباح.",
+        "dz": "ih, ftour dakhel f taman, w kayt9dem f sta7 mn 7 w nos 7ta 10 w nos dyal sbah."
+      }
+    },
+    {
+      "id": "wifi",
+      "questions": {
+        "en": ["Do you have wifi?", "What is the wifi password?"],
+        "fr": ["Avez-vous le wifi ?", "Quel est le mot de passe du wifi ?"],
+        "ar": ["واش عندكم الويفي؟", "شنو هو الكود ديال الويفي؟"],
+        "dz": ["wach 3ndkom wifi?", "chno howa lcode dyal wifi?"]
+      },
+      "answer": {
+        "en": "Yes, free wifi works in every room. The password is on the card in your room.",
+        "fr": "Oui, le wifi gratuit fonctionne dans toutes les chambres. Le mot de passe est sur la carte dans votre chambre.",
+        "ar": "إيه، الويفي فابور وخدام فكاع البيوت. الكود مكتوب فالكارطة لي فالبيت.",
+        "dz": "ih, wifi fabor w khdam f ga3 lbyout. lcode mktoub f lkarta li f lbit."
+      }
+    },
+    {
+      "id": "parking",
+      "questions": {
+        "en": ["Is there parking?", "Where can I park my car?"],
+        "fr": ["Y a-t-il un parking ?", "Où puis-je garer ma voiture ?"],
+        "ar": ["واش كاين فين نباركي الطوموبيل؟", "واش عندكم الباركينغ؟"],
+        "dz": ["wach kayn fin nbarki tomobil?", "wach 3ndkom parking?"]
+      },
+      "answer": {
+        "en": "Yes, free parking is available in front of the house, watched at night.",
+        "fr": "Oui, un parking gratuit se trouve devant la maison, surveillé la nuit.",
+        "ar": "إيه، كاين باركينغ فابور قدام الدار، وفيه العساس فالليل.",
+        "dz": "ih, kayn parking fabor 9oddam dar, w fih l3essas f lil."
+      }
+    },
+    {
+      "id": "airport",
+      "questions": {
+        "en": ["Do you offer an airport transfer?", "Can you pick me up from the airport?"],
+        "fr": ["Proposez-vous un transfert depuis l'aéroport ?", "Pouvez-vous venir me chercher à l'aéroport ?"],
+        "ar": ["واش تقدرو تجيو عندي للمطار؟", "واش كاين الطرانسفير من المطار؟"],
+        "dz": ["wach t9dro tjiw 3ndi l matar?", "wach kayn transfer mn matar?"]
+      },
+      "answer": {
+        "en": "Yes, an airport pickup costs 150 MAD per car. Send us your flight number a day before.",
+        "fr": "Oui, le transfert depuis l'aéroport coûte 150 MAD par voiture. Envoyez-nous votre numéro de vol la veille.",
+        "ar": "إيه، الجيبان من المطار ب 150 درهم للطوموبيل. صيفط لينا نمرة الطيارة نهار قبل.",
+        "dz": "ih, njibouk mn matar b 150 dh l tomobil. sifet lina nmra dyal tayyara nhar 9bel."
+      }
+    },
+    {
+      "id": "kitesurf",
+      "questions": {
+        "en": ["Can I take kitesurf lessons?", "Do you rent kitesurf equipment?"],
+        "fr": ["Puis-je prendre des cours de kitesurf ?", "Louez-vous du matériel de kitesurf ?"],
+        "ar": ["واش كاينين دروس ديال الكايتسيرف؟", "واش كتكريو الماطيريال ديال الكايت؟"],
+        "dz": ["wach kaynin drouss dyal kitesurf?", "wach katkriw materiel dyal kite?"]
+      },
+      "answer": {
+        "en": "Yes, we book lessons with a partner school on the lagoon. A 2-hour lesson with equipment is 700 MAD.",
+        "fr": "Oui, nous réservons des cours avec une école partenaire sur la lagune. Un cours de 2 heures avec le matériel coûte 700 MAD.",
+        "ar": "إيه، كنحجزو الدروس مع مدرسة شريكة فاللاغون. درس ديال جوج سوايع مع الماطيريال ب 700 درهم.",
+        "dz": "ih, kan7jzo drouss m3a madrasa charika f lagune. dars dyal jouj swaye3 m3a materiel b 700 dh."
+      }
+    },
+    {
+      "id": "location",
+      "questions": {
+        "en": ["Where are you located?", "How far is the lagoon?"],
+        "fr": ["Où êtes-vous situés ?", "À quelle distance est la lagune ?"],
+        "ar": ["فين جات الدار؟", "شحال بعيدة اللاغون؟"],
+        "dz": ["fin jat dar?", "ch7al b3ida lagune?"]
+      },
+      "answer": {
+        "en": "We are 10 minutes by car from Dakhla city centre and 5 minutes from the lagoon.",
+        "fr": "Nous sommes à 10 minutes en voiture du centre de Dakhla et à 5 minutes de la lagune.",
+        "ar": "الدار على بعد 10 دقايق بالطوموبيل من وسط الداخلة و 5 دقايق من اللاغون.",
+        "dz": "dar 3la bo3d 10 d9aye9 b tomobil mn west dakhla w 5 d9aye9 mn lagune."
+      }
+    },
+    {
+      "id": "pets",
+      "questions": {
+        "en": ["Are pets allowed?", "Can I bring my dog?"],
+        "fr": ["Les animaux sont-ils acceptés ?", "Puis-je venir avec mon chien ?"],
+        "ar": ["واش نقدر نجيب معايا الكلب؟", "واش الحيوانات مسموح بيهم؟"],
+        "dz": ["wach n9der njib m3aya lkelb?", "wach l7ayawanat masmou7 bihom?"]
+      },
+      "answer": {
+        "en": "Small pets are welcome in the garden rooms for 50 MAD per night. Please tell us when you book.",
+        "fr": "Les petits animaux sont acceptés dans les chambres côté jardin pour 50 MAD la nuit. Merci de nous prévenir à la réservation.",
+        "ar": "الحيوانات الصغار مرحبا بيهم فالبيوت ديال الجردة ب 50 درهم لليلة. عافاك علمنا ملي تحجز.",
+        "dz": "l7ayawanat sghar mar7ba bihom f lbyout dyal jarda b 50 dh l lila. 3afak 3lmna mli t7jez."
+      }
+    },
+    {
+      "id": "payment",
+      "questions": {
+        "en": ["How can I pay?", "Do you accept credit cards?"],
+        "fr": ["Comment puis-je payer ?", "Acceptez-vous la carte bancaire ?"],
+        "ar": ["كيفاش نخلص؟", "واش كتقبلو الكارط البنكية؟"],
+        "dz": ["kifach nkhless?", "wach kat9eblo carte bancaire?"]
+      },
+      "answer": {
+        "en": "You can pay by card, cash in MAD, or bank transfer before arrival.",
+        "fr": "Vous pouvez payer par carte, en espèces en dirhams, ou par virement avant l'arrivée.",
+        "ar": "تقدر تخلص بالكارط، ولا كاش بالدرهم، ولا بفيرمو قبل ما توصل.",
+        "dz": "t9der tkhless b carte, wla cash b dirham, wla b virement 9bel ma twsel."
+      }
+    },
+    {
+      "id": "cancellation",
+      "questions": {
+        "en": ["What is your cancellation policy?", "Can I cancel my booking?"],
+        "fr": ["Quelle est votre politique d'annulation ?", "Puis-je annuler ma réservation ?"],
+        "ar": ["واش نقدر نلغي الحجز؟", "كيفاش داير الإلغاء؟"],
+        "dz": ["wach n9der nlghi l7ajz?", "kifach dayr l'annulation?"]
+      },
+      "answer": {
+        "en": "You can cancel for free up to 48 hours before arrival. After that, the first night is charged.",
+        "fr": "L'annulation est gratuite jusqu'à 48 heures avant l'arrivée. Ensuite, la première nuit est facturée.",
+        "ar": "الإلغاء فابور حتى ل 48 ساعة قبل الوصول. من بعد، الليلة اللولة كتخلص.",
+        "dz": "l'annulation fabor 7ta l 48 sa3a 9bel lwsoul. mn b3d, lila lowla katkhless."
+      }
+    },
+    {
+      "id": "family",
+      "questions": {
+        "en": ["Do you have rooms for families?", "Can children stay?"],
+        "fr": ["Avez-vous des chambres familiales ?", "Les enfants sont-ils acceptés ?"],
+        "ar": ["واش عندكم بيوت ديال العائلات؟", "واش الدراري الصغار مرحبا بيهم؟"],
+        "dz": ["wach 3ndkom byout dyal l3a2ilat?", "wach drari sghar mar7ba bihom?"]
+      },
+      "answer": {
+        "en": "Yes, two family rooms sleep up to 4. Children under 6 stay free, and a baby cot is available.",
+        "fr": "Oui, deux chambres familiales accueillent jusqu'à 4 personnes. Les enfants de moins de 6 ans sont gratuits, et un lit bébé est disponible.",
+        "ar": "إيه، عندنا جوج بيوت ديال العائلة حتى ل 4 ديال الناس. الدراري تحت 6 سنين فابور، وكاين سرير ديال البيبي.",
+        "dz": "ih, 3ndna jouj byout dyal l3a2ila 7ta l 4 dyal nas. drari ta7t 6 snin fabor, w kayn srir dyal bebe."
+      }
+    },
+    {
+      "id": "late_arrival",
+      "questions": {
+        "en": ["I will arrive late at night, is that okay?", "Is reception open 24 hours?"],
+        "fr": ["J'arrive tard le soir, est-ce possible ?", "La réception est-elle ouverte 24 h/24 ?"],
+        "ar": ["غادي نوصل معطل فالليل، واش ماشي مشكل؟", "واش الاستقبال حال 24 ساعة؟"],
+        "dz": ["ghadi nwsel m3attal f lil, wach machi mochkil?", "wach l'accueil 7al 24 sa3a?"]
+      },
+      "answer": {
+        "en": "Yes. Reception closes at 11 PM, but for later arrivals we leave a key box code. Just tell us your arrival time.",
+        "fr": "Oui. La réception ferme à 23 h, mais pour une arrivée plus tardive nous laissons un code de boîte à clés. Indiquez-nous votre heure d'arrivée.",
+        "ar": "إيه. الاستقبال كيسد فالساعة 11 ديال الليل، ولكن إلا وصلتي من بعد كنخليو ليك كود ديال الصندوق ديال الساروت. غير قول لينا فوقاش غادي توصل.",
+        "dz": "ih. l'accueil kaysed f sa3a 11 dyal lil, walakin ila wselti mn b3d kankhliw lik code dyal sandou9 dyal sarout. ghir goul lina fo9ach ghadi twsel."
+      }
+    },
+    {
+      "id": "laundry",
+      "questions": {
+        "en": ["Can you wash my clothes?", "Is there a laundry service?"],
+        "fr": ["Pouvez-vous laver mon linge ?", "Y a-t-il un service de blanchisserie ?"],
+        "ar": ["واش تقدرو تصبنو ليا الحوايج؟", "واش كاين التصبين؟"],
+        "dz": ["wach t9dro tsbnou liya l7wayj?", "wach kayn tasbin?"]
+      },
+      "answer": {
+        "en": "Yes, laundry is 60 MAD per bag, returned the same evening if you drop it before 10 AM.",
+        "fr": "Oui, la blanchisserie coûte 60 MAD par sac, rendu le soir même si vous le déposez avant 10 h.",
+        "ar": "إيه، التصبين ب 60 درهم للخنشة، وكترجع فنفس العشية إلا عطيتيها قبل 10 ديال الصباح.",
+        "dz": "ih, tasbin b 60 dh l lkhancha, w katrje3 f nefs l3chiya ila 3titiha 9bel 10 dyal sbah."
+      }
+    }
+  ]
+}
