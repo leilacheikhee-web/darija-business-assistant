@@ -56,6 +56,32 @@ python app.py                                        # chat demo on localhost:78
 `app.py` is a Gradio app ready for a Hugging Face Space. Set `MODEL=lexical` to run it with
 no model download.
 
+## Experiment tracking and the eval gate
+
+Every evaluation can be logged to MLflow and Weights & Biases, and every push re-runs the
+72 questions in GitHub Actions. The build fails if a change makes the assistant worse.
+
+```bash
+pip install -r requirements.txt -r requirements-mlops.txt
+python evaluate.py --threshold 0.30 --track mlflow,wandb --gate eval/gate_lexical.json
+python evaluate.py --model intfloat/multilingual-e5-small --alpha 0.8 --threshold 0.75 \
+  --track mlflow,wandb --gate eval/gate_e5_small.json
+python evaluate.py --model intfloat/multilingual-e5-small --alpha 0.8 --sweep --track mlflow
+mlflow ui                                            # compare runs on localhost:5000
+```
+
+- `tracking.py` logs the same parameters (model, alpha, threshold, git commit) and metrics
+  (top-1, right, wrong and handed-off rates, overall and per language) to both tools.
+  MLflow writes to a local database with no account. Weights & Biases runs offline unless
+  `WANDB_API_KEY` is set; `wandb sync wandb/offline-run-*` uploads a run later.
+- `gate.py` reads a gate file and exits with an error when a metric falls below its minimum
+  or rises above its maximum. The two gates in `eval/` hold the 24 Dec 2026 results:
+  TF-IDF only must keep 65% top-1 and at most 30% wrong answers; e5-small must keep 75%
+  top-1 and at most 16.7% wrong answers.
+- `.github/workflows/eval.yml` runs both settings on every push and pull request and keeps
+  the tracking runs as build artifacts. Add a `WANDB_API_KEY` repository secret to send the
+  runs to your Weights & Biases project.
+
 ## Use it for your own business
 
 Copy `kb/dar_demo_dakhla.json`, replace the entries with your own questions and answers in

@@ -62,7 +62,10 @@ if __name__ == "__main__":
     ap.add_argument("--sweep", action="store_true")
     ap.add_argument("--model", default=None, help="optional sentence-transformers model, e.g. intfloat/multilingual-e5-small")
     ap.add_argument("--alpha", type=float, default=0.5)
+    ap.add_argument("--track", default="", help="comma-separated tracking backends: mlflow, wandb")
+    ap.add_argument("--gate", default=None, help="JSON file with minimum and maximum metrics; exit 1 if any is missed")
     args = ap.parse_args()
+    backends = [b.strip() for b in args.track.split(",") if b.strip()]
     if args.sweep:
         print(f"# model={args.model or 'lexical'} alpha={args.alpha}")
         print("threshold,top1,right_answers,wrong_answers,in_scope_handed_off,out_of_scope_handed_off")
@@ -70,6 +73,11 @@ if __name__ == "__main__":
             _, tot, _, _ = run(args.kb, args.questions, t, args.model, args.alpha)
             print(f"{t},{pct(tot['top1'], tot['in_scope'])},{pct(tot['answered_right'], tot['in_scope'])},{pct(tot['answered_wrong'], tot['in_scope'])},"
                   f"{pct(tot['handed_off_in'], tot['in_scope'])},{pct(tot['handed_off_oos'], tot['oos'])}")
+            if backends:
+                from tracking import flatten, log_run
+                log_run(backends, {"model": args.model or "lexical", "alpha": args.alpha, "threshold": t},
+                        flatten(*run(args.kb, args.questions, t, args.model, args.alpha)),
+                        run_name=f"{args.model or 'lexical'}-a{args.alpha}-t{t}")
     else:
         per, tot, lang_acc, n = run(args.kb, args.questions, args.threshold, args.model, args.alpha)
         print(f"model: {args.model or 'lexical only'}  alpha: {args.alpha}  questions: {n}  language detection accuracy: {100 * lang_acc:.1f}%  threshold: {args.threshold}")
@@ -82,3 +90,12 @@ if __name__ == "__main__":
         print(f"all | {pct(tot['top1'], tot['in_scope'])} | {pct(tot['answered_right'], tot['in_scope'])} | "
               f"{pct(tot['answered_wrong'], tot['in_scope'])} | {pct(tot['handed_off_in'], tot['in_scope'])} | "
               f"{pct(tot['handed_off_oos'], tot['oos'])}")
+        from tracking import flatten
+        metrics = flatten(per, tot, lang_acc, n)
+        if backends:
+            from tracking import log_run
+            log_run(backends, {"model": args.model or "lexical", "alpha": args.alpha, "threshold": args.threshold},
+                    metrics, run_name=f"{args.model or 'lexical'}-a{args.alpha}-t{args.threshold}")
+        if args.gate:
+            from gate import check
+            raise SystemExit(check(metrics, args.gate))

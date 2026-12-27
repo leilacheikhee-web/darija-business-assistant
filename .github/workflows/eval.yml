@@ -1,0 +1,46 @@
+name: eval
+
+# Re-runs the 72-question evaluation on every push and pull request, logs the run to MLflow
+# and Weights & Biases (offline unless a WANDB_API_KEY secret is set), and fails if a change
+# makes the assistant worse than the gate files in eval/.
+on:
+  push:
+  pull_request:
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: lexical
+            args: --threshold 0.30
+            gate: eval/gate_lexical.json
+          - name: e5-small
+            args: --model intfloat/multilingual-e5-small --alpha 0.8 --threshold 0.75
+            gate: eval/gate_e5_small.json
+    name: eval (${{ matrix.name }})
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements.txt -r requirements-mlops.txt
+      - name: Evaluate and gate
+        env:
+          WANDB_API_KEY: ${{ secrets.WANDB_API_KEY }}
+          MLFLOW_DISABLE_TELEMETRY: "true"
+        run: python evaluate.py ${{ matrix.args }} --track mlflow,wandb --gate ${{ matrix.gate }}
+      - name: Keep the tracking runs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tracking-${{ matrix.name }}
+          path: |
+            mlflow.db
+            mlruns/
+            wandb/
+          if-no-files-found: ignore

@@ -1,0 +1,9 @@
+{
+  "description": "multilingual-e5-small, alpha 0.8, threshold 0.75, the default the demo runs. Values are the 24 Dec 2026 results in results/summary.md.",
+  "metrics": {
+    "lang_detection": {"min": 100.0},
+    "all/top1": {"min": 75.0},
+    "all/answered_right": {"min": 65.0},
+    "all/answered_wrong": {"max": 16.67}
+  }
+}
