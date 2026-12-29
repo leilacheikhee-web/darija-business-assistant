@@ -111,3 +111,17 @@ trust the numbers.
 - Arabizi spelling varies a lot between people. More real messages would help most there.
 
 Built by Leila Cheikhe, founder of JDM Studio, Dakhla.
+
+## Experiment: reranking the top 3 (exploratory, not adopted)
+
+`rerank_cv.py` re-scores the top 3 topics with a logistic regression on six features that ignore function words, and uses its probability instead of the raw similarity to decide between answering and handing off. Reranker and threshold are both fit on 4 folds and applied to the held-out fold, with the same grouped folds as `crossval.py`. CPU only, no downloads: `python rerank_cv.py --out results/rerank_cv_lexical.json`.
+
+| Held out, 72 questions | Threshold only (`crossval.py`) | Reranker |
+| --- | --- | --- |
+| Right | 33.3% (95% CI 21.7 to 45.0) | 46.7% (33.3 to 58.3) |
+| Wrong | 8.3% (1.7 to 15.0) | 6.7% (1.7 to 13.3) |
+| In-scope handed off | 58.3% | 46.7% |
+| Out-of-scope handed off | 91.7% | 83.3% (58.3 to 100) |
+| Top-1, ignoring the threshold | 65.0% | 66.7% |
+
+The gain comes mostly from a better confidence signal, not from better ranking: top-1 barely moves. The intervals overlap, one more out-of-scope question gets answered, and all 72 questions were written by a Claude session rather than native speakers, so this is a lead to test on a clean native-checked set, not a result to ship.
