@@ -82,6 +82,21 @@ mlflow ui                                            # compare runs on localhost
   the tracking runs as build artifacts. Add a `WANDB_API_KEY` repository secret to send the
   runs to your Weights & Biases project.
 
+## Honest estimate: cross-validated threshold
+
+`evaluate.py --sweep` picks the threshold on the same 72 questions it reports, so those numbers are optimistic. `crossval.py` picks it on 4 of 5 topic folds and scores the fifth, with all four languages of a topic kept in the same fold. Its objective counts a right answer +1, a wrong answer -2 and a correct out-of-scope hand-off +1.
+
+TF-IDF only, CPU (29 Dec 2026):
+
+| Metric | Cross-validated | 95% bootstrap CI | Tuned on all 72 (t = 0.45) |
+|---|---|---|---|
+| Answered right (in scope) | 33.3% | 21.7 to 45.0 | 43.3% |
+| Answered wrong (in scope) | 8.3% | 1.7 to 15.0 | 8.3% |
+| In-scope handed off | 58.3% | 46.7 to 71.7 | 48.3% |
+| Out-of-scope handed off | 91.7% | 75.0 to 100 | 83.3% |
+
+Latency of one answer on a 2.1 GHz Xeon CPU: 1.9 ms median, 2.4 ms at p95. The e5 rows still need a run with `--model intfloat/multilingual-e5-small --alpha 0.8`.
+
 ## Use it for your own business
 
 Copy `kb/dar_demo_dakhla.json`, replace the entries with your own questions and answers in
