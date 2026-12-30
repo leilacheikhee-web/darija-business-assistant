@@ -1,0 +1,38 @@
+{
+  "reranker": "logistic regression on 6 features over the top 3",
+  "folds": 5,
+  "prob_thresholds_chosen_per_fold": [
+    0.55,
+    0.55,
+    0.45,
+    0.5,
+    0.5
+  ],
+  "cross_validated": {
+    "right": 0.4666666666666667,
+    "wrong": 0.06666666666666667,
+    "handoff_in": 0.4666666666666667,
+    "handoff_oos": 0.8333333333333334
+  },
+  "cross_validated_ci95": {
+    "right": [
+      0.3333333333333333,
+      0.5833333333333334
+    ],
+    "wrong": [
+      0.016666666666666666,
+      0.13333333333333333
+    ],
+    "handoff_in": [
+      0.3333333333333333,
+      0.6
+    ],
+    "handoff_oos": [
+      0.5833333333333334,
+      1.0
+    ]
+  },
+  "top1_before": 0.65,
+  "top1_after_rerank_held_out": 0.6666666666666666,
+  "gold_in_top3": 0.9333333333333333
+}

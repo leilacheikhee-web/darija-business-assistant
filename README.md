@@ -82,6 +82,21 @@ mlflow ui                                            # compare runs on localhost
   the tracking runs as build artifacts. Add a `WANDB_API_KEY` repository secret to send the
   runs to your Weights & Biases project.
 
+## Honest estimate: cross-validated threshold
+
+`evaluate.py --sweep` picks the threshold on the same 72 questions it reports, so those numbers are optimistic. `crossval.py` picks it on 4 of 5 topic folds and scores the fifth, with all four languages of a topic kept in the same fold. Its objective counts a right answer +1, a wrong answer -2 and a correct out-of-scope hand-off +1.
+
+TF-IDF only, CPU (29 Dec 2026):
+
+| Metric | Cross-validated | 95% bootstrap CI | Tuned on all 72 (t = 0.45) |
+|---|---|---|---|
+| Answered right (in scope) | 33.3% | 21.7 to 45.0 | 43.3% |
+| Answered wrong (in scope) | 8.3% | 1.7 to 15.0 | 8.3% |
+| In-scope handed off | 58.3% | 46.7 to 71.7 | 48.3% |
+| Out-of-scope handed off | 91.7% | 75.0 to 100 | 83.3% |
+
+Latency of one answer on a 2.1 GHz Xeon CPU: 1.9 ms median, 2.4 ms at p95. The e5 rows still need a run with `--model intfloat/multilingual-e5-small --alpha 0.8`.
+
 ## Use it for your own business
 
 Copy `kb/dar_demo_dakhla.json`, replace the entries with your own questions and answers in
@@ -96,3 +111,17 @@ trust the numbers.
 - Arabizi spelling varies a lot between people. More real messages would help most there.
 
 Built by Leila Cheikhe, founder of JDM Studio, Dakhla.
+
+## Experiment: reranking the top 3 (exploratory, not adopted)
+
+`rerank_cv.py` re-scores the top 3 topics with a logistic regression on six features that ignore function words, and uses its probability instead of the raw similarity to decide between answering and handing off. Reranker and threshold are both fit on 4 folds and applied to the held-out fold, with the same grouped folds as `crossval.py`. CPU only, no downloads: `python rerank_cv.py --out results/rerank_cv_lexical.json`.
+
+| Held out, 72 questions | Threshold only (`crossval.py`) | Reranker |
+| --- | --- | --- |
+| Right | 33.3% (95% CI 21.7 to 45.0) | 46.7% (33.3 to 58.3) |
+| Wrong | 8.3% (1.7 to 15.0) | 6.7% (1.7 to 13.3) |
+| In-scope handed off | 58.3% | 46.7% |
+| Out-of-scope handed off | 91.7% | 83.3% (58.3 to 100) |
+| Top-1, ignoring the threshold | 65.0% | 66.7% |
+
+The gain comes mostly from a better confidence signal, not from better ranking: top-1 barely moves. The intervals overlap, one more out-of-scope question gets answered, and all 72 questions were written by a Claude session rather than native speakers, so this is a lead to test on a clean native-checked set, not a result to ship.
